@@ -1,0 +1,288 @@
+
+/* =========================================
+   WEATHER PRO - HEADER CSS
+   Desktop | Laptop | Tablet | Mobile
+========================================= */
+
+.top-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 18px;
+
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  margin: 0 auto 25px;
+  padding: 20px 25px;
+
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 20px;
+
+  background: rgba(5, 48, 77, 0.78);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.12);
+}
+
+/* =========================================
+   BRAND
+========================================= */
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+
+  flex: 1;
+  min-width: 0;
+}
+
+.brand-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  color: #ffe66d;
+}
+
+.brand-icon svg {
+  width: 43px;
+  height: 43px;
+}
+
+.brand > div:last-child {
+  min-width: 0;
+}
+
+.brand h1 {
+  margin: 0;
+  color: #ffffff;
+
+  font-size: clamp(22px, 2.5vw, 30px);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -1px;
+
+  overflow-wrap: anywhere;
+}
+
+.brand h1 span {
+  color: #50e7c5;
+}
+
+.brand p {
+  margin: 5px 0 0;
+  color: #d7edff;
+
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* =========================================
+   LOCATION BUTTON
+========================================= */
+
+.gps-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  gap: 9px;
+
+  min-height: 44px;
+  padding: 11px 20px;
+
+  border: 1px solid rgba(116, 255, 224, 0.25);
+  border-radius: 30px;
+
+  background: linear-gradient(
+    135deg,
+    #00a88d,
+    #00c3a2
+  );
+
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+
+  cursor: pointer;
+  transition: all 0.25s ease;
+
+  box-shadow: 0 7px 18px rgba(0, 168, 141, 0.2);
+}
+
+.gps-button svg {
+  flex-shrink: 0;
+}
+
+.gps-button:hover:not(:disabled) {
+  background: linear-gradient(
+    135deg,
+    #00c3a2,
+    #00d9b2
+  );
+
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(0, 195, 162, 0.3);
+}
+
+.gps-button:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.gps-button:disabled {
+  opacity: 0.65;
+  cursor: wait;
+  transform: none;
+}
+
+/* =========================================
+   LAPTOP
+========================================= */
+
+@media (max-width: 1100px) {
+  .top-header {
+    padding: 19px 22px;
+  }
+
+  .brand-icon svg {
+    width: 39px;
+    height: 39px;
+  }
+
+  .gps-button {
+    padding: 11px 17px;
+  }
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 768px) {
+  .top-header {
+    gap: 14px;
+    padding: 18px;
+    border-radius: 17px;
+  }
+
+  .brand {
+    gap: 11px;
+  }
+
+  .brand h1 {
+    font-size: 24px;
+  }
+
+  .brand p {
+    font-size: 11px;
+  }
+
+  .brand-icon svg {
+    width: 36px;
+    height: 36px;
+  }
+
+  .gps-button {
+    min-height: 41px;
+    padding: 10px 14px;
+    font-size: 11px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+  .top-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 15px;
+
+    width: 100%;
+    margin-bottom: 20px;
+    padding: 16px 15px;
+
+    border-radius: 16px;
+  }
+
+  .brand {
+    width: 100%;
+    flex: none;
+    gap: 11px;
+  }
+
+  .brand-icon svg {
+    width: 35px;
+    height: 35px;
+  }
+
+  .brand h1 {
+    font-size: 24px;
+  }
+
+  .brand p {
+    margin-top: 4px;
+    font-size: 10px;
+  }
+
+  .gps-button {
+    width: 100%;
+    min-height: 42px;
+    padding: 11px 15px;
+    font-size: 11px;
+  }
+}
+
+/* =========================================
+   SMALL PHONES
+========================================= */
+
+@media (max-width: 380px) {
+  .top-header {
+    padding: 14px 12px;
+    gap: 13px;
+  }
+
+  .brand {
+    gap: 9px;
+  }
+
+  .brand-icon svg {
+    width: 31px;
+    height: 31px;
+  }
+
+  .brand h1 {
+    font-size: 21px;
+  }
+
+  .brand p {
+    font-size: 9px;
+  }
+}
+
+/* =========================================
+   EXTRA SMALL DEVICES
+========================================= */
+
+@media (max-width: 320px) {
+  .top-header {
+    padding: 12px 10px;
+  }
+
+  .brand h1 {
+    font-size: 19px;
+  }
+
+  .brand-icon svg {
+    width: 28px;
+    height: 28px;
+  }
+}

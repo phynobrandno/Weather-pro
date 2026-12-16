@@ -1,0 +1,261 @@
+
+/* =========================================
+   WEATHER PRO - 7 DAY FORECAST
+========================================= */
+
+.forecast-section {
+  margin-top: 25px;
+  padding: 25px;
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius: 20px;
+  background: rgba(0,67,108,.8);
+  backdrop-filter: blur(15px);
+  box-shadow: 0 12px 30px rgba(0,0,0,.1);
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.section-heading h2 {
+  font-size: 21px;
+  font-weight: 800;
+}
+
+.section-heading p {
+  margin-top: 6px;
+  color: #d3eaf8;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.forecast-label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 14px;
+  border-radius: 25px;
+  background: rgba(255,255,255,.13);
+  color: #fff;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+/* =========================================
+   FORECAST GRID
+========================================= */
+
+.forecast-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0,1fr));
+  gap: 10px;
+}
+
+/* =========================================
+   FORECAST CARD
+========================================= */
+
+.forecast-card {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 13px;
+  min-width: 0;
+  min-height: 190px;
+  padding: 17px 7px;
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 15px;
+  background: rgba(255,255,255,.08);
+  color: white;
+  text-align: center;
+  cursor: pointer;
+  transition: .25s ease;
+}
+
+.forecast-card:hover {
+  background: rgba(255,255,255,.17);
+  border-color: #7fffe5;
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px rgba(0,0,0,.15);
+}
+
+.forecast-card:focus-visible {
+  outline: 2px solid #7fffe5;
+  outline-offset: 3px;
+}
+
+.today-card {
+  border-color: #7fffe5;
+  background: rgba(0,190,157,.2);
+}
+
+.forecast-day {
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.forecast-weather-icon {
+  color: #ffe66d;
+  flex-shrink: 0;
+}
+
+.forecast-condition {
+  min-height: 30px;
+  color: #d4eafa;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.forecast-temperatures {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+}
+
+.forecast-temperatures strong {
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.forecast-temperatures span {
+  color: #c7e0ed;
+  font-size: 13px;
+}
+
+.rain-chance {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  color: #b5f5ff;
+  font-size: 10px;
+}
+
+.forecast-view-more {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  color: #85ffe1;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1100px) {
+  .forecast-grid {
+    grid-template-columns: repeat(4, minmax(0,1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .forecast-section {
+    padding: 20px 15px;
+  }
+
+  .forecast-grid {
+    grid-template-columns: repeat(3, minmax(0,1fr));
+    gap: 12px;
+  }
+
+  .forecast-card {
+    min-height: 180px;
+    padding: 16px 8px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 650px) {
+  .forecast-section {
+    padding: 17px 10px;
+    border-radius: 17px;
+  }
+
+  .section-heading {
+    align-items: flex-start;
+    margin-bottom: 17px;
+  }
+
+  .section-heading h2 {
+    font-size: 17px;
+  }
+
+  .section-heading p {
+    font-size: 10px;
+  }
+
+  .forecast-label {
+    padding: 8px;
+    font-size: 9px;
+  }
+
+  .forecast-grid {
+    grid-template-columns: repeat(2, minmax(0,1fr));
+    gap: 10px;
+  }
+
+  .forecast-card {
+    min-height: 175px;
+    padding: 15px 7px;
+    gap: 11px;
+  }
+
+  .forecast-day {
+    font-size: 12px;
+  }
+
+  .forecast-condition {
+    font-size: 10px;
+  }
+
+  .forecast-temperatures strong {
+    font-size: 15px;
+  }
+}
+
+/* =========================================
+   SMALL PHONES
+========================================= */
+
+@media (max-width: 360px) {
+  .forecast-section {
+    padding: 15px 8px;
+  }
+
+  .forecast-card {
+    min-height: 165px;
+    padding: 13px 5px;
+  }
+
+  .forecast-day {
+    font-size: 10px;
+  }
+
+  .forecast-condition {
+    font-size: 9px;
+  }
+
+  .forecast-temperatures {
+    gap: 6px;
+  }
+
+  .forecast-temperatures strong {
+    font-size: 14px;
+  }
+
+  .forecast-temperatures span {
+    font-size: 11px;
+  }
+}
