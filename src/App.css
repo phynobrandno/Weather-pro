@@ -2,7 +2,7 @@
 /* =========================================
    WEATHER PRO - COMPLETE RESPONSIVE CSS
    Desktop | Laptop | Tablet | Mobile
-   Mobile Zoom Prevention
+   Accessibility + Performance Optimized
 ========================================= */
 
 /* =========================================
@@ -57,7 +57,7 @@ button:focus-visible,
 input:focus-visible,
 textarea:focus-visible,
 select:focus-visible {
-  outline: 2px solid #7fffe5;
+  outline: 3px solid #ffe66d;
   outline-offset: 3px;
 }
 
@@ -175,7 +175,7 @@ select {
   border: none;
   border-radius: 30px;
 
-  background: #00a88d;
+  background: #00745f;
   color: #fff;
 
   font-size: 13px;
@@ -187,20 +187,37 @@ select {
   transition: .25s ease;
 }
 
+/* Accessible GPS button */
+
 .gps-button {
-  box-shadow: 0 7px 18px rgba(0,168,141,.2);
+  background: #00745f;
+  color: #fff;
+  box-shadow: 0 7px 18px rgba(0,116,95,.2);
 }
 
-.gps-button:hover,
+.gps-button:hover {
+  background: #005b4b;
+  color: #fff;
+}
+
+/* Search and welcome buttons */
+
+.search-form > button,
+.welcome-location-button {
+  background: #00745f;
+  color: #fff;
+}
+
 .search-form > button:hover,
 .welcome-location-button:hover {
-  background: #00c3a2;
+  background: #005b4b;
+  color: #fff;
   transform: translateY(-2px);
 }
 
 .gps-button:disabled,
 .search-form > button:disabled {
-  opacity: .6;
+  opacity: .7;
   cursor: wait;
   transform: none;
 }
@@ -333,7 +350,7 @@ select {
 
 .search-input-wrapper input::placeholder,
 .weather-search-input-wrapper input::placeholder {
-  color: #8a9eac;
+  color: #657d8d;
   opacity: 1;
 }
 
@@ -377,23 +394,24 @@ select {
   border: none;
   border-radius: 35px;
 
-  background: linear-gradient(135deg, #00a88d, #00c3a2);
-  color: white;
+  background: #00745f;
+  color: #fff;
 
   font-size: 13px;
   font-weight: 800;
 
-  box-shadow: 0 8px 20px rgba(0,168,141,.22);
+  box-shadow: 0 8px 20px rgba(0,116,95,.22);
   transition: .25s ease;
 }
 
 .weather-search-button:hover {
+  background: #005b4b;
+  color: #fff;
   transform: translateY(-2px);
-  box-shadow: 0 12px 25px rgba(0,168,141,.3);
 }
 
 .weather-search-button:disabled {
-  opacity: .6;
+  opacity: .7;
   cursor: wait;
   transform: none;
 }
@@ -761,8 +779,8 @@ select {
   border: 1px solid rgba(255,180,180,.4);
   border-radius: 12px;
 
-  background: rgba(180,35,35,.65);
-  color: white;
+  background: #8f2020;
+  color: #fff;
 
   font-size: 12px;
   line-height: 1.6;
@@ -809,7 +827,7 @@ select {
 }
 
 .weather-loading p {
-  color: #c8e3f2;
+  color: #e0eff8;
   font-size: 12px;
 }
 
@@ -837,7 +855,7 @@ select {
 }
 
 .weather-toolbar small {
-  color: #c8e4f4;
+  color: #e0eff8;
   font-size: 10px;
 }
 
@@ -864,8 +882,8 @@ select {
   border: 1px solid rgba(255,255,255,.3);
   border-radius: 25px;
 
-  background: rgba(255,255,255,.1);
-  color: white;
+  background: #075078;
+  color: #fff;
 
   font-size: 12px;
   cursor: pointer;
@@ -874,13 +892,13 @@ select {
 
 .refresh-button:hover,
 .refresh-weather-button:hover {
-  background: rgba(255,255,255,.2);
+  background: #063b5d;
   transform: translateY(-1px);
 }
 
 .refresh-button:disabled,
 .refresh-weather-button:disabled {
-  opacity: .6;
+  opacity: .7;
   cursor: wait;
   transform: none;
 }
@@ -910,17 +928,19 @@ select {
   border-radius: 22px;
 
   background: transparent;
-  color: #e0f2ff;
+  color: #fff;
 
   font-size: 12px;
   font-weight: 700;
   transition: .2s;
 }
 
+/* Accessible active temperature button */
+
 .temperature-switch button.active,
 .temperature-switch button[aria-pressed="true"] {
-  background: #00b99b;
-  color: white;
+  background: #006b56;
+  color: #fff;
 }
 
 /* =========================================
@@ -1012,8 +1032,8 @@ select {
 
   border-radius: 20px;
 
-  background: rgba(0,160,119,.35);
-  color: #b7ffe9;
+  background: #075b48;
+  color: #fff;
 
   font-size: 10px;
 }
@@ -1071,7 +1091,7 @@ select {
 }
 
 .detail-text span {
-  color: #d2eaff;
+  color: #e0eff8;
   font-size: 11px;
 }
 
@@ -1114,7 +1134,7 @@ select {
 }
 
 .sun-card span {
-  color: #d4ebf9;
+  color: #e0eff8;
   font-size: 11px;
 }
 
@@ -1154,7 +1174,7 @@ select {
 
 .section-heading p {
   margin-top: 6px;
-  color: #d3eaf8;
+  color: #e0eff8;
   font-size: 12px;
   line-height: 1.6;
 }
@@ -1218,7 +1238,7 @@ select {
 
 .forecast-condition {
   min-height: 30px;
-  color: #d4eafa;
+  color: #e0eff8;
   font-size: 10px;
 }
 
@@ -1234,7 +1254,7 @@ select {
 }
 
 .forecast-temperatures span {
-  color: #c7e0ed;
+  color: #e0eff8;
   font-size: 13px;
 }
 
@@ -1276,7 +1296,7 @@ select {
 
 .weather-welcome p {
   max-width: 460px;
-  color: #d3eaf8;
+  color: #e0eff8;
   font-size: 13px;
   line-height: 1.8;
 }
@@ -1307,7 +1327,7 @@ select {
 .weather-footer p,
 .weather-footer a {
   margin-top: 5px;
-  color: #d1e9f8;
+  color: #e0eff8;
   font-size: 11px;
   line-height: 1.6;
 }
@@ -1318,7 +1338,7 @@ select {
 
 .copyright {
   padding: 15px;
-  color: #c5dfed;
+  color: #e0eff8;
   font-size: 11px;
   line-height: 1.6;
   text-align: center;
@@ -1448,8 +1468,6 @@ select {
     margin: 0 auto;
   }
 
-  /* HEADER */
-
   .top-header {
     flex-direction: column;
     align-items: stretch;
@@ -1481,8 +1499,6 @@ select {
     width: 100%;
   }
 
-  /* SEARCH INTRO */
-
   .global-search-intro {
     margin-top: 27px;
   }
@@ -1494,8 +1510,6 @@ select {
   .global-search-intro p {
     font-size: 11px;
   }
-
-  /* SEARCH */
 
   .search-section,
   .weather-search-section {
@@ -1575,8 +1589,6 @@ select {
     padding: 7px 8px;
   }
 
-  /* LOCATION TITLE */
-
   .weather-location-title {
     gap: 8px;
     margin: 19px auto 15px;
@@ -1591,8 +1603,6 @@ select {
     padding: 7px 12px;
     font-size: 9px;
   }
-
-  /* DETECTED LOCATION */
 
   .detected-location-bar {
     align-items: center;
@@ -1624,8 +1634,6 @@ select {
     font-size: 8px;
   }
 
-  /* TOOLBAR */
-
   .weather-toolbar {
     align-items: flex-start;
     font-size: 10px;
@@ -1636,8 +1644,6 @@ select {
     padding: 9px 12px;
     font-size: 10px;
   }
-
-  /* CURRENT WEATHER */
 
   .current-weather-card {
     flex-direction: column;
@@ -1678,20 +1684,14 @@ select {
   .weather-message {
     width: 100%;
     max-width: none;
-
     margin-top: 12px;
-
     font-size: 21px;
     text-align: center;
-
     transform: none;
   }
 
-  /* WEATHER DETAILS */
-
   .weather-details {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-
     gap: 20px 9px;
     padding: 18px 10px;
   }
@@ -1713,8 +1713,6 @@ select {
     font-size: 13px;
   }
 
-  /* SUNRISE / SUNSET */
-
   .sun-card {
     grid-template-columns: 1fr;
     gap: 18px;
@@ -1726,8 +1724,6 @@ select {
     grid-column: auto;
     justify-content: flex-start;
   }
-
-  /* FORECAST */
 
   .forecast-section {
     padding: 17px 10px;
@@ -1773,8 +1769,6 @@ select {
     font-size: 14px;
   }
 
-  /* WELCOME */
-
   .weather-welcome {
     padding: 45px 17px;
   }
@@ -1786,8 +1780,6 @@ select {
   .weather-welcome p {
     font-size: 11px;
   }
-
-  /* FOOTER */
 
   .weather-footer {
     flex-direction: column;
@@ -1906,14 +1898,6 @@ select {
 /* =========================================
    27. MOBILE ZOOM PREVENTION
 ========================================= */
-
-/*
-  Important:
-  Mobile Safari automatically zooms when an
-  input has a font size smaller than 16px.
-
-  Keep all form controls at 16px minimum.
-*/
 
 input,
 textarea,

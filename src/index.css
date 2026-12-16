@@ -1,7 +1,15 @@
 
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
+/* =========================================
+   WEATHER PRO - GLOBAL STYLES
+   Locally hosted Inter font
+========================================= */
 
-* {
+/* Load Inter locally instead of Google Fonts */
+@import "@fontsource-variable/inter";
+
+*,
+*::before,
+*::after {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
@@ -12,16 +20,25 @@ html {
 }
 
 body {
+  width: 100%;
   min-width: 320px;
   min-height: 100vh;
-  font-family: "Inter", sans-serif;
+
+  font-family: "Inter Variable", Inter, sans-serif;
+  font-weight: 400;
+
   background: #063b60;
   color: #fff;
+
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
 button,
-input {
+input,
+textarea,
+select {
   font-family: inherit;
 }
 
@@ -39,6 +56,7 @@ a {
 
 #root {
   min-height: 100vh;
+  width: 100%;
 }
 
 ::selection {
