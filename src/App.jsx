@@ -448,8 +448,10 @@ function App() {
   return (
     <div className="weather-page">
 
-      <Header />
-
+<Header
+  onLocate={detectLocation}
+  locating={locating}
+/>
       <main className="weather-container">
 
         {/* DAILY FORECAST PAGE */}
