@@ -29,6 +29,12 @@ import "./App.css";
 const GEOCODING_API =
   "https://geocoding-api.open-meteo.com/v1/search";
 
+// Additional worldwide geocoding through OpenStreetMap Photon.
+// Supports countries, counties, states, provinces, regions,
+// cities, towns, villages and other mapped places.
+const PHOTON_GEOCODING_API =
+  "https://photon.komoot.io/api/";
+
 const WEATHER_API =
   "https://api.open-meteo.com/v1/forecast";
 
@@ -150,9 +156,13 @@ function App() {
   );
 
 
-  // Search for cities, towns, villages and locations worldwide
+  // Search worldwide locations using Open-Meteo and OpenStreetMap Photon.
+  // Open-Meteo remains the primary source for populated places, while
+  // Photon adds administrative areas such as counties, states and provinces.
   const searchLocations = useCallback(async (searchTerm) => {
-    if (!searchTerm || searchTerm.trim().length < 2) {
+    const term = searchTerm?.trim();
+
+    if (!term || term.length < 2) {
       setResults([]);
       return;
     }
@@ -161,39 +171,155 @@ function App() {
       setSearching(true);
       setError("");
 
-      const params = new URLSearchParams({
-        name: searchTerm.trim(),
+      const openMeteoParams = new URLSearchParams({
+        name: term,
         count: "20",
         language: "en",
         format: "json",
       });
 
-      const response = await fetch(
-        `${GEOCODING_API}?${params.toString()}`
-      );
+      const photonParams = new URLSearchParams({
+        q: term,
+        limit: "20",
+        lang: "en",
+      });
 
-      if (!response.ok) {
-        throw new Error("Location search failed.");
-      }
+      // A failure from one provider should not prevent results from
+      // the other provider from being displayed.
+      const [openMeteoResult, photonResult] = await Promise.allSettled([
+        fetch(`${GEOCODING_API}?${openMeteoParams.toString()}`).then(
+          async (response) => {
+            if (!response.ok) {
+              throw new Error("Open-Meteo location search failed.");
+            }
+            return response.json();
+          }
+        ),
+        fetch(`${PHOTON_GEOCODING_API}?${photonParams.toString()}`).then(
+          async (response) => {
+            if (!response.ok) {
+              throw new Error("OpenStreetMap location search failed.");
+            }
+            return response.json();
+          }
+        ),
+      ]);
 
-      const data = await response.json();
+      const openMeteoPlaces =
+        openMeteoResult.status === "fulfilled"
+          ? (openMeteoResult.value.results || []).map((place) => ({
+              ...place,
+              source: "Open-Meteo",
+              featureType: place.featureType || place.feature_code || "",
+              admin2: place.admin2 || "",
+            }))
+          : [];
 
-      setResults(data.results || []);
+      const photonPlaces =
+        photonResult.status === "fulfilled"
+          ? (photonResult.value.features || [])
+              .map((feature) => {
+                const properties = feature.properties || {};
+                const coordinates = feature.geometry?.coordinates || [];
 
-      if (!data.results || data.results.length === 0) {
-        setError("No matching location found. Check the spelling and try again.");
+                const latitude = Number(coordinates[1]);
+                const longitude = Number(coordinates[0]);
+
+                if (
+                  !Number.isFinite(latitude) ||
+                  !Number.isFinite(longitude)
+                ) {
+                  return null;
+                }
+
+                return {
+                  id: `photon-${properties.osm_type || "place"}-${properties.osm_id || properties.name || latitude}`,
+                  name:
+                    properties.name ||
+                    properties.city ||
+                    properties.county ||
+                    properties.state ||
+                    properties.country ||
+                    "Unknown location",
+                  admin1: properties.state || properties.region || "",
+                  admin2:
+                    properties.county ||
+                    properties.state_district ||
+                    properties.city_district ||
+                    "",
+                  country: properties.country || "",
+                  latitude,
+                  longitude,
+                  featureType:
+                    properties.type ||
+                    properties.osm_value ||
+                    properties.osm_key ||
+                    "place",
+                  source: "OpenStreetMap",
+                };
+              })
+              .filter(Boolean)
+          : [];
+
+      // Combine both providers and remove duplicate coordinates.
+      const combinedPlaces = [...photonPlaces, ...openMeteoPlaces];
+      const uniquePlaces = [];
+      const seenPlaces = new Set();
+
+      combinedPlaces.forEach((place) => {
+        const key = [
+          place.name?.toLowerCase().trim(),
+          place.country?.toLowerCase().trim(),
+          Number(place.latitude).toFixed(2),
+          Number(place.longitude).toFixed(2),
+        ].join("|");
+
+        if (!seenPlaces.has(key)) {
+          seenPlaces.add(key);
+          uniquePlaces.push(place);
+        }
+      });
+
+      // Put exact matches and then names beginning with the search term first.
+      uniquePlaces.sort((a, b) => {
+        const aName = (a.name || "").toLowerCase();
+        const bName = (b.name || "").toLowerCase();
+        const search = term.toLowerCase();
+
+        const aRank = aName === search ? 0 : aName.startsWith(search) ? 1 : 2;
+        const bRank = bName === search ? 0 : bName.startsWith(search) ? 1 : 2;
+
+        return aRank - bRank;
+      });
+
+      setResults(uniquePlaces);
+
+      if (uniquePlaces.length === 0) {
+        if (
+          openMeteoResult.status === "rejected" &&
+          photonResult.status === "rejected"
+        ) {
+          throw new Error("Both location search services are currently unavailable.");
+        }
+
+        setError(
+          "No matching location found. Check the spelling and try again."
+        );
       }
     } catch (err) {
       console.error("Location search error:", err);
       setResults([]);
-      setError("Unable to search for this location. Please try again.");
+      setError(
+        err.message || "Unable to search for this location. Please try again."
+      );
     } finally {
       setSearching(false);
     }
   }, []);
 
 
-  // Select a location from search results
+  // Select a location returned by either geocoding provider.
+  // Both providers are normalized to latitude/longitude before weather lookup.
   const selectLocation = useCallback(
     async (place) => {
       if (!place) return;
@@ -206,15 +332,27 @@ function App() {
       const selectedPlace = {
         name: place.name || "Unknown location",
         admin1: place.admin1 || "",
+        admin2: place.admin2 || "",
         country: place.country || "",
-        latitude: place.latitude,
-        longitude: place.longitude,
+        latitude: Number(place.latitude),
+        longitude: Number(place.longitude),
+        featureType: place.featureType || "",
+        source: place.source || "",
         isGPS: false,
       };
 
+      if (
+        !Number.isFinite(selectedPlace.latitude) ||
+        !Number.isFinite(selectedPlace.longitude)
+      ) {
+        setError("The selected location does not have valid coordinates.");
+        setLoading(false);
+        return;
+      }
+
       await fetchWeather(
-        place.latitude,
-        place.longitude,
+        selectedPlace.latitude,
+        selectedPlace.longitude,
         selectedPlace
       );
 
@@ -435,7 +573,12 @@ function App() {
   const locationName = location
     ? [
         location.name,
-        location.admin1 && location.admin1 !== location.name
+        location.admin2 && location.admin2 !== location.name
+          ? location.admin2
+          : "",
+        location.admin1 &&
+        location.admin1 !== location.name &&
+        location.admin1 !== location.admin2
           ? location.admin1
           : "",
         location.country,
@@ -564,10 +707,16 @@ function App() {
 
                         <small>
                           {[
+                            place.admin2,
                             place.admin1,
                             place.country,
+                            place.featureType
+                              ? place.featureType.replaceAll("_", " ")
+                              : "",
                           ]
-                            .filter(Boolean)
+                            .filter((value, index, values) =>
+                              value && values.indexOf(value) === index
+                            )
                             .join(", ")}
                         </small>
                       </span>
