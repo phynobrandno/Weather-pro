@@ -1243,15 +1243,6 @@ function App() {
       className={`weather-page ${darkMode ? "weather-dark-mode" : ""}`}
       style={{
         transition: "background 300ms ease, color 300ms ease",
-        ...(weather ? (
-          !weather.current?.is_day
-            ? { background: darkMode ? "#101827" : "linear-gradient(135deg, #101827, #26364f)" }
-            : [51,53,55,56,57,61,63,65,66,67,80,81,82,95,96,99].includes(weather.current?.weather_code)
-              ? { background: darkMode ? "#142536" : "linear-gradient(135deg, #263b52, #52718a)" }
-              : weather.current?.weather_code === 0
-                ? { background: darkMode ? "#26344a" : "linear-gradient(135deg, #f8d77b, #f7a85a)" }
-                : {}
-        ) : {})
       }}
     >
 
