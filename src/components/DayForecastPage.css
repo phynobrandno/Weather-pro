@@ -1,0 +1,856 @@
+/* =====================================================
+   WEATHER PRO - DAILY FORECAST PAGE
+   Fully Responsive: Desktop, Laptop, Tablet and Mobile
+===================================================== */
+
+.day-forecast-page {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  margin-top: 25px;
+  padding-bottom: 30px;
+  color: #fff;
+  box-sizing: border-box;
+}
+
+.day-forecast-page *,
+.day-forecast-page *::before,
+.day-forecast-page *::after {
+  box-sizing: border-box;
+}
+
+/* =====================================================
+   BACK BUTTON
+===================================================== */
+
+.day-back-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 12px 21px;
+  border: 1px solid rgba(255,255,255,.3);
+  border-radius: 30px;
+  background: rgba(255,255,255,.1);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all .25s ease;
+}
+
+.day-back-button:hover {
+  background: #00a88d;
+  border-color: #00c3a2;
+  transform: translateY(-2px);
+}
+
+.day-back-button:focus-visible {
+  outline: 2px solid #7fffe5;
+  outline-offset: 3px;
+}
+
+/* =====================================================
+   PAGE INTRO
+===================================================== */
+
+.day-page-intro {
+  padding: 40px 15px;
+  text-align: center;
+}
+
+.day-page-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 66px;
+  height: 66px;
+  margin: 0 auto 18px;
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius: 19px;
+  background: rgba(0,190,157,.18);
+  color: #80ffe5;
+}
+
+.day-page-eyebrow {
+  display: block;
+  color: #82ffe1;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+  line-height: 1.6;
+}
+
+.day-page-intro h1 {
+  margin-top: 12px;
+  font-size: clamp(26px, 4vw, 39px);
+  font-weight: 800;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.day-page-intro p {
+  max-width: 600px;
+  margin: 10px auto 0;
+  color: #d3eaf8;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* =====================================================
+   MAIN WEATHER SUMMARY
+===================================================== */
+
+.day-main-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 30px;
+  min-width: 0;
+  padding: 35px;
+  border: 1px solid rgba(255,255,255,.3);
+  border-radius: 23px;
+  background: linear-gradient(
+    120deg,
+    rgba(0,121,161,.83),
+    rgba(0,73,117,.85)
+  );
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: 0 15px 35px rgba(0,0,0,.12);
+}
+
+.day-main-left {
+  min-width: 0;
+}
+
+.day-main-label {
+  color: #9fffe8;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.day-main-weather {
+  display: flex;
+  align-items: center;
+  gap: 23px;
+  margin-top: 22px;
+  min-width: 0;
+}
+
+.day-main-weather-icon {
+  flex-shrink: 0;
+  color: #ffe66d;
+}
+
+.day-main-weather > div {
+  min-width: 0;
+}
+
+.day-main-weather h2 {
+  font-size: clamp(43px, 6vw, 70px);
+  font-weight: 800;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.day-main-weather h2 span {
+  color: #c8e8f5;
+  font-size: .5em;
+}
+
+.day-main-weather h3 {
+  margin-top: 9px;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.day-main-weather p {
+  margin-top: 7px;
+  color: #d2eafa;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+/* =====================================================
+   WEATHER STATISTICS
+===================================================== */
+
+.day-main-right {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  min-width: 0;
+}
+
+.day-main-right > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 9px;
+  min-width: 0;
+  min-height: 125px;
+  padding: 17px;
+  border: 1px solid rgba(255,255,255,.15);
+  border-radius: 15px;
+  background: rgba(0,42,79,.24);
+  transition: .25s ease;
+}
+
+.day-main-right > div:hover {
+  background: rgba(255,255,255,.1);
+  transform: translateY(-3px);
+}
+
+.day-main-right svg {
+  flex-shrink: 0;
+  color: #a7fff0;
+}
+
+.day-main-right span {
+  color: #d3eaf8;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.day-main-right strong {
+  font-size: 22px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+/* =====================================================
+   SUNRISE / SUNSET
+===================================================== */
+
+.day-sun-card {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+  margin-top: 18px;
+  padding: 24px;
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius: 19px;
+  background: rgba(0,75,111,.75);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+}
+
+.day-sun-card > div {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  min-width: 0;
+  color: #aaffed;
+}
+
+.day-sun-card > div > svg {
+  flex-shrink: 0;
+}
+
+.day-sun-card > div div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.day-sun-card span {
+  color: #d4ebf9;
+  font-size: 11px;
+}
+
+.day-sun-card strong {
+  color: #fff;
+  font-size: 17px;
+}
+
+/* =====================================================
+   HOURLY FORECAST SECTION
+===================================================== */
+
+.day-hourly-section {
+  margin-top: 25px;
+  padding: 27px;
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius: 20px;
+  background: rgba(0,67,108,.8);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+}
+
+.day-hourly-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.day-hourly-heading h2 {
+  margin-top: 9px;
+  font-size: 23px;
+  font-weight: 800;
+}
+
+.day-hourly-heading p {
+  margin-top: 7px;
+  color: #d3eaf8;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.hourly-total {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  padding: 10px 15px;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 25px;
+  background: rgba(255,255,255,.13);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* =====================================================
+   HOURLY WEATHER GRID
+===================================================== */
+
+.day-hourly-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  min-width: 0;
+}
+
+.day-hour-card {
+  min-width: 0;
+  padding: 19px;
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 17px;
+  background: rgba(255,255,255,.08);
+  transition: all .25s ease;
+}
+
+.day-hour-card:hover {
+  background: rgba(255,255,255,.13);
+  border-color: rgba(127,255,229,.5);
+  transform: translateY(-3px);
+}
+
+/* TIME */
+
+.day-hour-time {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #a8fff0;
+  font-size: 12px;
+}
+
+.day-hour-time svg {
+  flex-shrink: 0;
+}
+
+/* HOURLY WEATHER ICON AND TEMPERATURE */
+
+.day-hour-weather {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 8px;
+  padding: 22px 5px;
+  text-align: center;
+}
+
+.day-hour-weather > svg {
+  color: #ffe66d;
+}
+
+.day-hour-weather h3 {
+  font-size: 38px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.day-hour-weather span {
+  color: #e0f3ff;
+  font-size: 12px;
+}
+
+.day-hour-weather small {
+  color: #9fffe5;
+  font-size: 10px;
+}
+
+/* HOURLY DIVIDER */
+
+.day-hour-divider {
+  height: 1px;
+  margin-bottom: 14px;
+  background: rgba(255,255,255,.16);
+}
+
+/* HOURLY WEATHER DETAILS */
+
+.day-hour-detail {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  padding: 11px 0;
+  border-bottom: 1px solid rgba(255,255,255,.09);
+}
+
+.day-hour-detail:last-child {
+  border-bottom: none;
+}
+
+.day-hour-detail svg {
+  flex-shrink: 0;
+  color: #9fffe5;
+}
+
+.day-hour-detail span {
+  flex: 1;
+  min-width: 0;
+  color: #d0e9f7;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.day-hour-detail strong {
+  flex-shrink: 0;
+  color: #fff;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+/* =====================================================
+   EMPTY HOURLY FORECAST
+===================================================== */
+
+.day-hourly-empty {
+  padding: 35px 15px;
+  border: 1px solid rgba(255,255,255,.15);
+  border-radius: 14px;
+  color: #d3eaf8;
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* =====================================================
+   FORECAST INFORMATION NOTE
+===================================================== */
+
+.day-forecast-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 22px;
+  padding: 15px;
+  border: 1px solid rgba(127,255,229,.12);
+  border-radius: 12px;
+  background: rgba(0,190,157,.12);
+  color: #d3eaf8;
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+.day-forecast-note svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: #91ffe7;
+}
+
+/* =====================================================
+   BOTTOM BACK BUTTON
+===================================================== */
+
+.day-bottom-action {
+  margin-top: 22px;
+}
+
+/* =====================================================
+   LARGE LAPTOPS AND TABLETS
+===================================================== */
+
+@media (max-width: 1100px) {
+  .day-main-card {
+    grid-template-columns: 1fr;
+    gap: 27px;
+  }
+
+  .day-main-right {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .day-main-right > div {
+    min-height: 120px;
+  }
+
+  .day-hourly-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* =====================================================
+   TABLETS
+===================================================== */
+
+@media (max-width: 768px) {
+  .day-forecast-page {
+    margin-top: 20px;
+  }
+
+  .day-page-intro {
+    padding: 32px 10px;
+  }
+
+  .day-main-card {
+    padding: 27px 22px;
+  }
+
+  .day-main-right {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .day-main-right > div {
+    min-height: 115px;
+    padding: 15px;
+  }
+
+  .day-sun-card {
+    padding: 20px 14px;
+  }
+
+  .day-hourly-section {
+    padding: 22px 17px;
+  }
+
+  .day-hourly-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .day-hour-card {
+    padding: 16px;
+  }
+}
+
+/* =====================================================
+   MOBILE DEVICES
+===================================================== */
+
+@media (max-width: 600px) {
+  .day-forecast-page {
+    margin-top: 17px;
+    padding-bottom: 20px;
+  }
+
+  /* BACK BUTTON */
+
+  .day-back-button {
+    min-height: 42px;
+    padding: 10px 14px;
+    gap: 7px;
+    font-size: 10px;
+  }
+
+  /* INTRO */
+
+  .day-page-intro {
+    padding: 28px 5px;
+  }
+
+  .day-page-icon {
+    width: 55px;
+    height: 55px;
+    margin-bottom: 15px;
+  }
+
+  .day-page-icon svg {
+    width: 25px;
+    height: 25px;
+  }
+
+  .day-page-eyebrow {
+    font-size: 9px;
+    letter-spacing: 1.3px;
+  }
+
+  .day-page-intro h1 {
+    margin-top: 10px;
+    font-size: clamp(22px, 6vw, 28px);
+  }
+
+  .day-page-intro p {
+    font-size: 11px;
+  }
+
+  /* MAIN WEATHER */
+
+  .day-main-card {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 23px 15px;
+    border-radius: 18px;
+  }
+
+  .day-main-weather {
+    gap: 12px;
+    margin-top: 18px;
+  }
+
+  .day-main-weather-icon {
+    width: 57px;
+    height: 57px;
+  }
+
+  .day-main-weather h2 {
+    font-size: clamp(34px, 9vw, 45px);
+  }
+
+  .day-main-weather h3 {
+    font-size: 15px;
+  }
+
+  .day-main-weather p {
+    font-size: 10px;
+  }
+
+  .day-main-label {
+    font-size: 9px;
+  }
+
+  /* STATISTICS */
+
+  .day-main-right {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+
+  .day-main-right > div {
+    min-height: 105px;
+    gap: 7px;
+    padding: 12px;
+  }
+
+  .day-main-right svg {
+    width: 19px;
+    height: 19px;
+  }
+
+  .day-main-right span {
+    font-size: 9px;
+  }
+
+  .day-main-right strong {
+    font-size: 17px;
+  }
+
+  /* SUNRISE AND SUNSET */
+
+  .day-sun-card {
+    grid-template-columns: 1fr;
+    gap: 19px;
+    padding: 20px;
+  }
+
+  .day-sun-card > div {
+    justify-content: flex-start;
+  }
+
+  .day-sun-card > div > svg {
+    width: 26px;
+    height: 26px;
+  }
+
+  .day-sun-card span {
+    font-size: 10px;
+  }
+
+  .day-sun-card strong {
+    font-size: 15px;
+  }
+
+  /* HOURLY SECTION */
+
+  .day-hourly-section {
+    padding: 19px 12px;
+    border-radius: 17px;
+  }
+
+  .day-hourly-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 13px;
+    margin-bottom: 20px;
+  }
+
+  .day-hourly-heading h2 {
+    font-size: 19px;
+  }
+
+  .day-hourly-heading p {
+    font-size: 10px;
+  }
+
+  .hourly-total {
+    padding: 8px 12px;
+    font-size: 10px;
+  }
+
+  /* HOURLY CARDS */
+
+  .day-hourly-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .day-hour-card {
+    padding: 17px;
+  }
+
+  .day-hour-weather {
+    padding: 19px 5px;
+  }
+
+  .day-hour-weather h3 {
+    font-size: 35px;
+  }
+
+  .day-hour-weather span {
+    font-size: 11px;
+  }
+
+  .day-hour-detail {
+    padding: 11px 0;
+  }
+
+  .day-hour-detail span {
+    font-size: 11px;
+  }
+
+  .day-hour-detail strong {
+    font-size: 11px;
+  }
+
+  /* INFORMATION NOTE */
+
+  .day-forecast-note {
+    padding: 12px;
+    font-size: 10px;
+  }
+
+  /* BOTTOM BUTTON */
+
+  .day-bottom-action .day-back-button {
+    width: 100%;
+  }
+}
+
+/* =====================================================
+   SMALL PHONES
+===================================================== */
+
+@media (max-width: 380px) {
+  .day-page-intro h1 {
+    font-size: 22px;
+  }
+
+  .day-main-card {
+    padding: 20px 12px;
+  }
+
+  .day-main-weather {
+    gap: 8px;
+  }
+
+  .day-main-weather-icon {
+    width: 48px;
+    height: 48px;
+  }
+
+  .day-main-weather h2 {
+    font-size: 34px;
+  }
+
+  .day-main-weather h3 {
+    font-size: 14px;
+  }
+
+  .day-main-right > div {
+    padding: 10px;
+  }
+
+  .day-main-right strong {
+    font-size: 15px;
+  }
+
+  .day-hour-card {
+    padding: 14px;
+  }
+
+  .day-hour-weather h3 {
+    font-size: 32px;
+  }
+}
+
+/* =====================================================
+   EXTRA SMALL SCREENS
+===================================================== */
+
+@media (max-width: 320px) {
+  .day-main-weather {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .day-main-weather h2 {
+    font-size: 38px;
+  }
+
+  .day-main-right span {
+    font-size: 8px;
+  }
+
+  .day-main-right strong {
+    font-size: 14px;
+  }
+
+  .day-hour-detail {
+    gap: 6px;
+  }
+
+  .day-hour-detail span {
+    font-size: 10px;
+  }
+
+  .day-hour-detail strong {
+    font-size: 10px;
+  }
+}
+
+/* =====================================================
+   REDUCED MOTION
+===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .day-forecast-page *,
+  .day-forecast-page *::before,
+  .day-forecast-page *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

@@ -1,0 +1,352 @@
+
+/* =========================================
+   WEATHER PRO - CURRENT WEATHER
+========================================= */
+
+.current-weather-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  width: 100%;
+  min-height: 330px;
+  margin-top: 16px;
+  padding: 40px;
+  overflow: hidden;
+
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 23px;
+
+  background: linear-gradient(
+    120deg,
+    rgba(0, 121, 161, 0.83),
+    rgba(0, 73, 117, 0.85)
+  );
+
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+}
+
+/* =========================================
+   MAIN WEATHER CONTENT
+========================================= */
+
+.current-main {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  min-width: 0;
+}
+
+/* WEATHER ICON */
+
+.weather-illustration {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: #ffe66d;
+}
+
+.weather-illustration svg {
+  width: 115px;
+  height: 115px;
+  filter: drop-shadow(0 8px 15px rgba(0, 0, 0, 0.15));
+}
+
+/* =========================================
+   TEMPERATURE
+========================================= */
+
+.temperature-area {
+  min-width: 0;
+}
+
+.temperature-area h2 {
+  font-size: clamp(65px, 8vw, 105px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -5px;
+  color: #ffffff;
+}
+
+.temperature-area h3 {
+  margin-top: 12px;
+  margin-bottom: 18px;
+  color: #ffffff;
+  font-size: 21px;
+  font-weight: 600;
+}
+
+/* =========================================
+   LOCATION
+========================================= */
+
+.location-info {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 12px;
+  color: #e4f5ff;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.location-info svg {
+  flex-shrink: 0;
+  color: #80ffe5;
+}
+
+/* =========================================
+   DATE
+========================================= */
+
+.date-info {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 12px;
+  color: #e4f5ff;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.date-info svg {
+  flex-shrink: 0;
+  color: #80ffe5;
+}
+
+/* =========================================
+   GPS INDICATOR
+========================================= */
+
+.gps-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  padding: 7px 11px;
+
+  border: 1px solid rgba(100, 255, 193, 0.2);
+  border-radius: 20px;
+
+  background: rgba(0, 160, 119, 0.35);
+  color: #b7ffe9;
+
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.gps-indicator svg {
+  flex-shrink: 0;
+}
+
+/* =========================================
+   WEATHER MESSAGE
+========================================= */
+
+.weather-message {
+  flex-shrink: 0;
+  padding: 10px;
+
+  color: #ffffff;
+  font-size: clamp(22px, 3vw, 38px);
+  font-weight: 800;
+  font-style: italic;
+  line-height: 1.4;
+  text-align: center;
+
+  transform: rotate(-4deg);
+  text-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+}
+
+/* =========================================
+   LARGE TABLETS
+========================================= */
+
+@media (max-width: 950px) {
+  .current-weather-card {
+    gap: 15px;
+    padding: 30px;
+  }
+
+  .current-main {
+    gap: 17px;
+  }
+
+  .weather-illustration svg {
+    width: 90px;
+    height: 90px;
+  }
+
+  .temperature-area h2 {
+    font-size: 75px;
+  }
+
+  .weather-message {
+    font-size: 27px;
+  }
+}
+
+/* =========================================
+   TABLETS
+========================================= */
+
+@media (max-width: 768px) {
+  .current-weather-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    min-height: auto;
+    padding: 30px 25px;
+  }
+
+  .current-main {
+    width: 100%;
+  }
+
+  .weather-message {
+    align-self: flex-end;
+    margin-top: -15px;
+    font-size: 25px;
+  }
+
+  .temperature-area h2 {
+    font-size: 70px;
+  }
+}
+
+/* =========================================
+   MOBILE PHONES
+========================================= */
+
+@media (max-width: 650px) {
+  .current-weather-card {
+    gap: 12px;
+    margin-top: 16px;
+    padding: 25px 14px;
+    border-radius: 18px;
+  }
+
+  .current-main {
+    align-items: center;
+    gap: 10px;
+  }
+
+  .weather-illustration svg {
+    width: 58px;
+    height: 58px;
+  }
+
+  .temperature-area {
+    flex: 1;
+  }
+
+  .temperature-area h2 {
+    font-size: 58px;
+    letter-spacing: -3px;
+  }
+
+  .temperature-area h3 {
+    margin-top: 9px;
+    margin-bottom: 12px;
+    font-size: 16px;
+  }
+
+  .location-info,
+  .date-info {
+    align-items: flex-start;
+    gap: 6px;
+    margin-top: 9px;
+    font-size: 9px;
+  }
+
+  .location-info svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  .date-info svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .gps-indicator {
+    gap: 5px;
+    margin-top: 9px;
+    padding: 6px 9px;
+    font-size: 9px;
+  }
+
+  .gps-indicator svg {
+    width: 12px;
+    height: 12px;
+  }
+
+  .weather-message {
+    width: 100%;
+    margin-top: 0;
+    padding: 5px;
+    font-size: 21px;
+    line-height: 1.3;
+    text-align: right;
+  }
+}
+
+/* =========================================
+   SMALL PHONES
+========================================= */
+
+@media (max-width: 380px) {
+  .current-weather-card {
+    padding: 22px 11px;
+  }
+
+  .current-main {
+    gap: 7px;
+  }
+
+  .weather-illustration svg {
+    width: 48px;
+    height: 48px;
+  }
+
+  .temperature-area h2 {
+    font-size: 49px;
+  }
+
+  .temperature-area h3 {
+    font-size: 14px;
+  }
+
+  .location-info,
+  .date-info {
+    font-size: 8px;
+  }
+
+  .weather-message {
+    font-size: 19px;
+  }
+}
+
+/* =========================================
+   EXTRA SMALL PHONES
+========================================= */
+
+@media (max-width: 320px) {
+  .weather-illustration svg {
+    width: 40px;
+    height: 40px;
+  }
+
+  .temperature-area h2 {
+    font-size: 43px;
+  }
+
+  .temperature-area h3 {
+    font-size: 13px;
+  }
+}
