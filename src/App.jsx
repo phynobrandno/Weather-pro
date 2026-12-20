@@ -1,5 +1,7 @@
 
 import {
+  lazy,
+  Suspense,
   useCallback,
   useEffect,
   useRef,
@@ -27,10 +29,11 @@ import {
 import Header from "./components/Header";
 import CurrentWeather from "./components/CurrentWeather";
 import WeatherDetails from "./components/WeatherDetails";
-import Forecast from "./components/Forecast";
-import DayForecastPage from "./components/DayForecastPage";
 
 import "./App.css";
+
+const Forecast = lazy(() => import("./components/Forecast"));
+const DayForecastPage = lazy(() => import("./components/DayForecastPage"));
 
 // =====================================================
 // API CONFIGURATION
@@ -58,6 +61,16 @@ const FAVORITES_KEY = "weather-pro-favorite-cities";
 const THEME_KEY = "weather-pro-dark-mode";
 const CACHE_KEY = "weather-pro-last-weather";
 
+function readCachedWeather() {
+  try {
+    const cached = JSON.parse(localStorage.getItem(CACHE_KEY) || "null");
+    return cached?.weather && cached?.location ? cached : null;
+  } catch (error) {
+    console.warn("Unable to restore cached weather:", error);
+    return null;
+  }
+}
+
 function weatherDescription(code, isDay = 1) {
   if (code === 0) return isDay ? "Clear sky" : "Clear night";
   if ([1, 2].includes(code)) return "Mainly clear";
@@ -84,8 +97,9 @@ function App() {
   // MAIN WEATHER INFORMATION
   // =====================================================
 
-  const [weather, setWeather] = useState(null);
-  const [location, setLocation] = useState(null);
+  const [cachedWeather] = useState(readCachedWeather);
+  const [weather, setWeather] = useState(() => cachedWeather?.weather ?? null);
+  const [location, setLocation] = useState(() => cachedWeather?.location ?? null);
 
   // =====================================================
   // SEARCH STATES
@@ -108,8 +122,12 @@ function App() {
   // =====================================================
 
   const [error, setError] = useState("");
-  const [lastUpdated, setLastUpdated] = useState(null);
-  const [hasSearched, setHasSearched] = useState(false);
+  const [lastUpdated, setLastUpdated] = useState(() =>
+    cachedWeather?.savedAt ? new Date(cachedWeather.savedAt) : null
+  );
+  const [hasSearched, setHasSearched] = useState(() =>
+    Boolean(cachedWeather?.weather && cachedWeather?.location)
+  );
   const [selectedDate, setSelectedDate] = useState(null);
 
   // Temperature unit
@@ -866,7 +884,9 @@ function App() {
 
           setCity("");
           setResults([]);
-          setLoading(true);
+          if (!weather) {
+            setLoading(true);
+          }
 
           await fetchWeather(
             latitude,
@@ -941,14 +961,14 @@ function App() {
 
 
       {
-        enableHighAccuracy: true,
-        timeout: 20000,
-        maximumAge: 0,
+        enableHighAccuracy: false,
+        timeout: 10000,
+        maximumAge: 300000,
       }
 
     );
 
-  }, [fetchWeather]);
+  }, [fetchWeather, weather]);
 
 
   // =====================================================
@@ -977,23 +997,6 @@ function App() {
       window.removeEventListener("online", online);
       window.removeEventListener("offline", offlineNow);
     };
-  }, []);
-
-  // Restore the last successful weather response when offline or on startup.
-  useEffect(() => {
-    if (navigator.onLine) return;
-    try {
-      const cached = JSON.parse(localStorage.getItem(CACHE_KEY) || "null");
-      if (cached?.weather && cached?.location) {
-        setWeather(cached.weather);
-        setLocation(cached.location);
-        setLastUpdated(cached.savedAt ? new Date(cached.savedAt) : null);
-        setHasSearched(true);
-        setError("");
-      }
-    } catch (cacheError) {
-      console.warn("Unable to restore cached weather:", cacheError);
-    }
   }, []);
 
   // Debounced autocomplete. Existing Enter/Search submission remains available.
@@ -1275,19 +1278,15 @@ function App() {
 
         {selectedDate && weather && !loading ? (
 
-          <DayForecastPage
-
-            weather={weather}
-
-            location={location}
-
-            selectedDate={selectedDate}
-
-            onBack={returnToDashboard}
-
-            unit={unit}
-
-          />
+          <Suspense fallback={<p role="status">Loading daily forecast…</p>}>
+            <DayForecastPage
+              weather={weather}
+              location={location}
+              selectedDate={selectedDate}
+              onBack={returnToDashboard}
+              unit={unit}
+            />
+          </Suspense>
 
         ) : (
 
@@ -2316,17 +2315,14 @@ function App() {
                     SEVEN DAY FORECAST
                 ================================================= */}
 
-                <Forecast
-
-                  weather={weather}
-
-                  location={location}
-
-                  onSelectDay={openDayForecast}
-
-                  unit={unit}
-
-                />
+                <Suspense fallback={<p role="status">Loading forecast…</p>}>
+                  <Forecast
+                    weather={weather}
+                    location={location}
+                    onSelectDay={openDayForecast}
+                    unit={unit}
+                  />
+                </Suspense>
 
               </>
 

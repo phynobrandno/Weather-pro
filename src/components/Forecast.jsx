@@ -32,10 +32,8 @@ function Forecast({ weather, location, unit = "C" }) {
   const [selectedDate, setSelectedDate] = useState(null);
   const [activeGraph, setActiveGraph] = useState("temperature_2m");
 
-  if (!weather?.daily) return null;
-
-  const daily = weather.daily;
-  const hourly = weather.hourly;
+  const daily = weather?.daily;
+  const hourly = weather?.hourly;
 
   const getDay = (date, index) => {
     if (index === 0) return "Today";
@@ -58,6 +56,8 @@ function Forecast({ weather, location, unit = "C" }) {
       }))
       .filter((item) => item.date === selectedDate);
   }, [selectedDate, hourly]);
+
+  if (!daily) return null;
 
   const graphOption = GRAPH_OPTIONS.find(
     (option) => option.key === activeGraph

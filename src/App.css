@@ -1388,6 +1388,25 @@ select {
   .weather-page {
     padding: 18px 0;
     background-attachment: scroll;
+    background-image:
+      linear-gradient(
+        135deg,
+        rgba(3, 35, 67, 0.90),
+        rgba(0, 87, 119, 0.84),
+        rgba(3, 47, 76, 0.94)
+      ),
+      url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=60");
+  }
+
+  .weather-page .top-header,
+  .weather-page .detected-location-bar,
+  .weather-page .current-weather-card,
+  .weather-page .weather-details,
+  .weather-page .forecast-section,
+  .weather-page .weather-graph-card,
+  .weather-page .day-main-card {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
   }
 
   .weather-container {

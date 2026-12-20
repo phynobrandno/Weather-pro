@@ -1,11 +1,7 @@
 
 /* =========================================
    WEATHER PRO - GLOBAL STYLES
-   Locally hosted Inter font
 ========================================= */
-
-/* Load Inter locally instead of Google Fonts */
-@import "@fontsource-variable/inter";
 
 *,
 *::before,
@@ -24,7 +20,7 @@ body {
   min-width: 320px;
   min-height: 100vh;
 
-  font-family: "Inter Variable", Inter, sans-serif;
+  font-family: Arial, Helvetica, sans-serif;
   font-weight: 400;
 
   background: #063b60;
