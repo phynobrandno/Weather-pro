@@ -2330,7 +2330,7 @@ function App() {
               </form>
 
               {compareResults.length > 0 && (
-                <div className="location-results comparison-location-results">
+                <div className="comparison-search-results">
                   <div className="location-results-heading">
                     <span>Choose a location for comparison</span>
                     <button type="button" onClick={() => setCompareResults([])} aria-label="Close comparison results"><X size={17} /></button>
