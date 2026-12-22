@@ -169,8 +169,11 @@ select {
   cursor: pointer;
 }
 
-.comparison-location-results {
-  position: relative;
+.weather-comparison-section .comparison-location-results {
+  position: static;
+  top: auto;
+  left: auto;
+  z-index: auto;
   margin-bottom: 16px;
 }
 
@@ -248,6 +251,7 @@ select {
 
 .weather-page.weather-dark-mode .weather-comparison-input input {
   color: #f1f5f9;
+  background: transparent;
 }
 
 @media (max-width: 560px) {
