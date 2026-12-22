@@ -60,6 +60,13 @@ const REVERSE_GEOCODING_API =
 const FAVORITES_KEY = "weather-pro-favorite-cities";
 const THEME_KEY = "weather-pro-dark-mode";
 const CACHE_KEY = "weather-pro-last-weather";
+const UNIT_KEY = "weather-pro-temperature-unit";
+const COMPARISON_CACHE_KEY = "weather-pro-comparison";
+
+function readTemperatureUnit() {
+  const savedUnit = localStorage.getItem(UNIT_KEY);
+  return savedUnit === "F" ? "F" : "C";
+}
 
 function readCachedWeather() {
   try {
@@ -68,6 +75,47 @@ function readCachedWeather() {
   } catch (error) {
     console.warn("Unable to restore cached weather:", error);
     return null;
+  }
+}
+
+function readCachedComparison() {
+  try {
+    const cached = JSON.parse(
+      localStorage.getItem(COMPARISON_CACHE_KEY) || "null"
+    );
+    const locations = Array.isArray(cached?.locations)
+      ? cached.locations
+      : [];
+    const validLocations = locations.filter((place) =>
+      place &&
+      typeof place.name === "string" &&
+      Number.isFinite(Number(place.latitude)) &&
+      Number.isFinite(Number(place.longitude))
+    ).map((place) => ({
+      ...place,
+      latitude: Number(place.latitude),
+      longitude: Number(place.longitude),
+    }));
+    const weather = Array.isArray(cached?.weather) &&
+      cached.weather.length === 2 &&
+      validLocations.length === 2 &&
+      cached.weather.every((entry, index) =>
+        entry?.place &&
+        entry.weather?.current &&
+        entry.weather?.daily &&
+        Number(entry.place.latitude) === validLocations[index].latitude &&
+        Number(entry.place.longitude) === validLocations[index].longitude
+      )
+      ? cached.weather
+      : [];
+
+    return {
+      locations: validLocations.slice(0, 2),
+      weather,
+    };
+  } catch (error) {
+    console.warn("Unable to restore comparison data:", error);
+    return { locations: [], weather: [] };
   }
 }
 
@@ -131,7 +179,7 @@ function App() {
   const [selectedDate, setSelectedDate] = useState(null);
 
   // Temperature unit
-  const [unit, setUnit] = useState("C");
+  const [unit, setUnit] = useState(readTemperatureUnit);
 
   // Hourly forecast controls: switch between the first and following 12 hours.
   const [showFollowingHours, setShowFollowingHours] = useState(false);
@@ -164,16 +212,14 @@ function App() {
   });
   const [darkMode, setDarkMode] = useState(() => localStorage.getItem(THEME_KEY) === "true");
   const [offline, setOffline] = useState(!navigator.onLine);
-  const [compareWeather, setCompareWeather] = useState([]);
-  const [compareLocations, setCompareLocations] = useState([]);
+  const [cachedComparison] = useState(readCachedComparison);
+  const [compareWeather, setCompareWeather] = useState(() => cachedComparison.weather);
+  const [compareLocations, setCompareLocations] = useState(() => cachedComparison.locations);
   const [compareCity, setCompareCity] = useState("");
   const [compareResults, setCompareResults] = useState([]);
   const [comparing, setComparing] = useState(false);
   const searchTimer = useRef(null);
   const searchSequence = useRef(0);
-
-  const initialLocationRequested = useRef(false);
-
 
   // =====================================================
   // FETCH WEATHER INFORMATION
@@ -989,6 +1035,21 @@ function App() {
   }, [darkMode]);
 
   useEffect(() => {
+    localStorage.setItem(UNIT_KEY, unit);
+  }, [unit]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(COMPARISON_CACHE_KEY, JSON.stringify({
+        locations: compareLocations,
+        weather: compareWeather,
+      }));
+    } catch (error) {
+      console.warn("Unable to save comparison data:", error);
+    }
+  }, [compareLocations, compareWeather]);
+
+  useEffect(() => {
     const online = () => setOffline(false);
     const offlineNow = () => setOffline(true);
     window.addEventListener("online", online);
@@ -1097,23 +1158,6 @@ function App() {
       setComparing(false);
     }
   }, [compareLocations]);
-
-  // =====================================================
-  // REQUEST GPS LOCATION WHEN APP FIRST LOADS
-  // =====================================================
-
-  useEffect(() => {
-
-    if (initialLocationRequested.current) {
-      return;
-    }
-
-    initialLocationRequested.current = true;
-
-    detectLocation();
-
-  }, [detectLocation]);
-
 
   // =====================================================
   // REFRESH WEATHER
