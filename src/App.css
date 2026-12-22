@@ -97,6 +97,169 @@ select {
   margin: 0 auto;
 }
 
+.weather-comparison-section {
+  box-sizing: border-box;
+  width: 100%;
+  margin-top: 24px;
+  padding: clamp(16px, 2.4vw, 24px);
+  border: 1px solid rgba(120, 140, 160, .3);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, .18);
+  color: inherit;
+}
+
+.weather-comparison-heading,
+.weather-comparison-search,
+.weather-comparison-input {
+  display: flex;
+  align-items: center;
+}
+
+.weather-comparison-heading {
+  gap: 10px;
+}
+
+.weather-comparison-heading h2 {
+  margin: 0;
+  font-size: clamp(1.25rem, 2.5vw, 1.55rem);
+}
+
+.weather-comparison-description {
+  margin: 8px 0 18px;
+  opacity: .82;
+}
+
+.weather-comparison-search {
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.weather-comparison-input {
+  flex: 1 1 260px;
+  gap: 10px;
+  min-width: 0;
+  min-height: 48px;
+  padding: 0 13px;
+  border: 1px solid rgba(120, 140, 160, .4);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, .82);
+  color: #172033;
+}
+
+.weather-comparison-input input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  padding: 13px 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #172033;
+}
+
+.weather-comparison-input button {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  padding: 5px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.comparison-location-results {
+  position: relative;
+  margin-bottom: 16px;
+}
+
+.comparison-locations {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.comparison-location-card {
+  min-width: 0;
+  min-height: 86px;
+  padding: 14px;
+  border: 1px dashed rgba(120, 140, 160, .55);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, .12);
+}
+
+.comparison-location-label {
+  margin-bottom: 7px;
+  font-size: 12px;
+  font-weight: 700;
+  opacity: .72;
+}
+
+.comparison-location-name,
+.comparison-location-subtitle {
+  display: block;
+}
+
+.comparison-location-subtitle {
+  margin-top: 4px;
+  opacity: .78;
+}
+
+.comparison-location-empty {
+  opacity: .72;
+}
+
+.comparison-remove-location {
+  margin-top: 8px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.comparison-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 18px;
+  border: 0;
+  border-radius: 12px;
+  background: rgba(120, 140, 160, .35);
+  color: #fff;
+  font-weight: 700;
+  cursor: not-allowed;
+}
+
+.comparison-submit.is-ready {
+  background: #1769aa;
+  cursor: pointer;
+}
+
+.weather-page.weather-dark-mode .weather-comparison-input {
+  border-color: #39475b;
+  background: #111b2b;
+  color: #e7edf5;
+}
+
+.weather-page.weather-dark-mode .weather-comparison-input input {
+  color: #f1f5f9;
+}
+
+@media (max-width: 560px) {
+  .comparison-locations {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .weather-comparison-search > .weather-search-button {
+    width: 100%;
+  }
+}
+
 /* =========================================
    3. HEADER
 ========================================= */

@@ -1337,149 +1337,6 @@ function App() {
           <>
 
 
-            {/* =================================================
-                SEARCH SECTION
-            ================================================= */}
-
-            <section
-              className="weather-comparison-section"
-              style={{
-                maxWidth: 1320,
-                width: "94%",
-                margin: "0 auto 22px",
-                padding: "22px",
-                borderRadius: 20,
-                border: "1px solid rgba(120,140,160,.3)",
-                background: "rgba(255,255,255,.18)",
-                color: "inherit",
-              }}
-            >
-              <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 8 }}>
-                <GitCompareArrows size={22} />
-                <h2 style={{ margin: 0 }}>Compare Weather</h2>
-              </div>
-              <p style={{ margin: "0 0 18px", opacity: .82 }}>
-                Search anywhere in the world, select two locations, and compare their current weather.
-              </p>
-
-              <form onSubmit={handleComparisonSearch} style={{ display: "flex", gap: 10, flexWrap: "wrap", marginBottom: 14 }}>
-                <div style={{
-                  flex: "1 1 260px", minWidth: 0, display: "flex", alignItems: "center",
-                  gap: 10, padding: "0 13px", minHeight: 48, borderRadius: 12,
-                  border: "1px solid rgba(120,140,160,.4)", background: "rgba(255,255,255,.82)", color: "#172033",
-                }}>
-                  <Search size={18} />
-                  <input
-                    type="text"
-                    value={compareCity}
-                    onChange={(event) => {
-                      setCompareCity(event.target.value);
-                      setCompareResults([]);
-                      setError("");
-                    }}
-                    placeholder="Search a city, town, village or location..."
-                    aria-label="Search a location to compare"
-                    style={{ flex: 1, minWidth: 0, border: 0, outline: 0, background: "transparent", color: "#172033", padding: "13px 0" }}
-                  />
-                  {compareCity && (
-                    <button type="button" onClick={() => { setCompareCity(""); setCompareResults([]); }}
-                      aria-label="Clear comparison search"
-                      style={{ border: 0, background: "transparent", cursor: "pointer", color: "#172033" }}>
-                      <X size={17} />
-                    </button>
-                  )}
-                </div>
-                <button type="submit" className="weather-search-button" disabled={searching || compareCity.trim().length < 2}>
-                  {searching ? <LoaderCircle className="spin" size={18} /> : <Search size={18} />}
-                  Search location
-                </button>
-              </form>
-
-              {compareResults.length > 0 && (
-                <div className="location-results" style={{ position: "relative", marginBottom: 16 }}>
-                  <div className="location-results-heading">
-                    <span>Choose a location for comparison</span>
-                    <button type="button" onClick={() => setCompareResults([])} aria-label="Close comparison results"><X size={17} /></button>
-                  </div>
-                  {compareResults.map((place) => (
-                    <button type="button" className="location-result-item"
-                      key={`${place.id || `${place.name}-${place.country}`}-${place.latitude}-${place.longitude}`}
-                      onClick={() => selectComparisonLocation(place)}>
-                      <MapPin size={19} />
-                      <span>
-                        <strong>{place.name}</strong>
-                        <small>{[place.admin2, place.admin1, place.country, place.featureType?.replaceAll("_", " ")]
-                          .filter((value, index, values) => value && values.indexOf(value) === index).join(", ")}</small>
-                      </span>
-                    </button>
-                  ))}
-                </div>
-              )}
-
-              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 240px), 1fr))", gap: 12, marginBottom: 16 }}>
-                {[0, 1].map((index) => {
-                  const place = compareLocations[index];
-                  return (
-                    <div key={index} style={{ minHeight: 86, padding: 14, borderRadius: 14,
-                      border: "1px dashed rgba(120,140,160,.55)", background: "rgba(255,255,255,.12)" }}>
-                      <div style={{ fontSize: 12, fontWeight: 700, opacity: .72, marginBottom: 7 }}>LOCATION {index + 1}</div>
-                      {place ? (
-                        <>
-                          <strong style={{ display: "block" }}>{place.name}</strong>
-                          <small style={{ display: "block", opacity: .78, marginTop: 4 }}>
-                            {[place.admin2, place.admin1, place.country].filter(Boolean).join(", ")}
-                          </small>
-                          <button type="button"
-                            onClick={() => { setCompareLocations((current) => current.filter((_, itemIndex) => itemIndex !== index)); setCompareWeather([]); }}
-                            style={{ marginTop: 8, border: 0, padding: 0, background: "transparent", color: "inherit", cursor: "pointer", textDecoration: "underline" }}>
-                            Remove location
-                          </button>
-                        </>
-                      ) : <span style={{ opacity: .72 }}>Search and select a location</span>}
-                    </div>
-                  );
-                })}
-              </div>
-
-              <button type="button" onClick={loadComparison} disabled={comparing || compareLocations.length !== 2}
-                style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 8,
-                  border: 0, borderRadius: 12, padding: "12px 18px",
-                  background: compareLocations.length === 2 ? "#1769aa" : "rgba(120,140,160,.35)",
-                  color: "#fff", fontWeight: 700, cursor: compareLocations.length === 2 ? "pointer" : "not-allowed" }}>
-                {comparing ? <LoaderCircle className="spin" size={18} /> : <GitCompareArrows size={18} />}
-                {comparing ? "Comparing weather..." : "Compare Weather"}
-              </button>
-
-              {compareWeather.length === 2 && (
-                <div className="weather-comparison-results">
-                  {compareWeather.map(({ place, weather: item }) => {
-                    const temp = item.current.temperature_2m;
-                    const feelsLike = item.current.apparent_temperature;
-                    const displayTemp = unit === "F" ? (temp * 9) / 5 + 32 : temp;
-                    const displayFeels = unit === "F" ? (feelsLike * 9) / 5 + 32 : feelsLike;
-                    return (
-                      <article key={`${place.latitude}-${place.longitude}`} className="weather-comparison-card">
-                        <div style={{ fontWeight: 700, fontSize: 17 }}>{place.name}</div>
-                        <div style={{ opacity: .75, fontSize: 12, marginTop: 3 }}>
-                          {[place.admin2, place.admin1, place.country].filter(Boolean).join(", ")}
-                        </div>
-                        <div style={{ display: "flex", alignItems: "center", gap: 12, margin: "18px 0 8px" }}>
-                          <span style={{ fontSize: 42, fontWeight: 800, lineHeight: 1 }}>{Math.round(displayTemp)}°{unit}</span>
-                          <span style={{ fontSize: 30 }}>{weatherIcon(item.current.weather_code, item.current.is_day)}</span>
-                        </div>
-                        <strong>{weatherDescription(item.current.weather_code, item.current.is_day)}</strong>
-                        <div style={{ display: "grid", gap: 10, marginTop: 18 }}>
-                          <div className="weather-comparison-metric"><span>Feels like</span><strong>{Math.round(displayFeels)}°{unit}</strong></div>
-                          <div className="weather-comparison-metric"><span>Wind speed</span><strong>{Math.round(item.current.wind_speed_10m)} km/h</strong></div>
-                          <div className="weather-comparison-metric"><span>Rain probability today</span><strong>{item.daily.precipitation_probability_max?.[0] ?? "—"}%</strong></div>
-                        </div>
-                      </article>
-                    );
-                  })}
-                </div>
-              )}
-            </section>
-
             {favorites.length > 0 && (
               <section style={{ maxWidth: 1320, width: "94%", margin: "0 auto 18px" }}>
                 <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
@@ -2435,6 +2292,123 @@ function App() {
               </div>
 
             )}
+
+            <section className="weather-comparison-section">
+              <div className="weather-comparison-heading">
+                <GitCompareArrows size={22} />
+                <h2>Compare Weather</h2>
+              </div>
+              <p className="weather-comparison-description">
+                Search anywhere in the world, select two locations, and compare their current weather.
+              </p>
+
+              <form onSubmit={handleComparisonSearch} className="weather-comparison-search">
+                <div className="weather-comparison-input">
+                  <Search size={18} />
+                  <input
+                    type="text"
+                    value={compareCity}
+                    onChange={(event) => {
+                      setCompareCity(event.target.value);
+                      setCompareResults([]);
+                      setError("");
+                    }}
+                    placeholder="Search a city, town, village or location..."
+                    aria-label="Search a location to compare"
+                  />
+                  {compareCity && (
+                    <button type="button" onClick={() => { setCompareCity(""); setCompareResults([]); }}
+                      aria-label="Clear comparison search">
+                      <X size={17} />
+                    </button>
+                  )}
+                </div>
+                <button type="submit" className="weather-search-button" disabled={searching || compareCity.trim().length < 2}>
+                  {searching ? <LoaderCircle className="spin" size={18} /> : <Search size={18} />}
+                  Search location
+                </button>
+              </form>
+
+              {compareResults.length > 0 && (
+                <div className="location-results comparison-location-results">
+                  <div className="location-results-heading">
+                    <span>Choose a location for comparison</span>
+                    <button type="button" onClick={() => setCompareResults([])} aria-label="Close comparison results"><X size={17} /></button>
+                  </div>
+                  {compareResults.map((place) => (
+                    <button type="button" className="location-result-item"
+                      key={`${place.id || `${place.name}-${place.country}`}-${place.latitude}-${place.longitude}`}
+                      onClick={() => selectComparisonLocation(place)}>
+                      <MapPin size={19} />
+                      <span>
+                        <strong>{place.name}</strong>
+                        <small>{[place.admin2, place.admin1, place.country, place.featureType?.replaceAll("_", " ")]
+                          .filter((value, index, values) => value && values.indexOf(value) === index).join(", ")}</small>
+                      </span>
+                    </button>
+                  ))}
+                </div>
+              )}
+
+              <div className="comparison-locations">
+                {[0, 1].map((index) => {
+                  const place = compareLocations[index];
+                  return (
+                    <div key={index} className="comparison-location-card">
+                      <div className="comparison-location-label">LOCATION {index + 1}</div>
+                      {place ? (
+                        <>
+                          <strong className="comparison-location-name">{place.name}</strong>
+                          <small className="comparison-location-subtitle">
+                            {[place.admin2, place.admin1, place.country].filter(Boolean).join(", ")}
+                          </small>
+                          <button type="button"
+                            onClick={() => { setCompareLocations((current) => current.filter((_, itemIndex) => itemIndex !== index)); setCompareWeather([]); }}
+                            className="comparison-remove-location">
+                            Remove location
+                          </button>
+                        </>
+                      ) : <span className="comparison-location-empty">Search and select a location</span>}
+                    </div>
+                  );
+                })}
+              </div>
+
+              <button type="button" onClick={loadComparison} disabled={comparing || compareLocations.length !== 2}
+                className={`comparison-submit${compareLocations.length === 2 ? " is-ready" : ""}`}>
+                {comparing ? <LoaderCircle className="spin" size={18} /> : <GitCompareArrows size={18} />}
+                {comparing ? "Comparing weather..." : "Compare Weather"}
+              </button>
+
+              {compareWeather.length === 2 && (
+                <div className="weather-comparison-results">
+                  {compareWeather.map(({ place, weather: item }) => {
+                    const temp = item.current.temperature_2m;
+                    const feelsLike = item.current.apparent_temperature;
+                    const displayTemp = unit === "F" ? (temp * 9) / 5 + 32 : temp;
+                    const displayFeels = unit === "F" ? (feelsLike * 9) / 5 + 32 : feelsLike;
+                    return (
+                      <article key={`${place.latitude}-${place.longitude}`} className="weather-comparison-card">
+                        <div style={{ fontWeight: 700, fontSize: 17 }}>{place.name}</div>
+                        <div style={{ opacity: .75, fontSize: 12, marginTop: 3 }}>
+                          {[place.admin2, place.admin1, place.country].filter(Boolean).join(", ")}
+                        </div>
+                        <div style={{ display: "flex", alignItems: "center", gap: 12, margin: "18px 0 8px" }}>
+                          <span style={{ fontSize: 42, fontWeight: 800, lineHeight: 1 }}>{Math.round(displayTemp)}°{unit}</span>
+                          <span style={{ fontSize: 30 }}>{weatherIcon(item.current.weather_code, item.current.is_day)}</span>
+                        </div>
+                        <strong>{weatherDescription(item.current.weather_code, item.current.is_day)}</strong>
+                        <div style={{ display: "grid", gap: 10, marginTop: 18 }}>
+                          <div className="weather-comparison-metric"><span>Feels like</span><strong>{Math.round(displayFeels)}°{unit}</strong></div>
+                          <div className="weather-comparison-metric"><span>Wind speed</span><strong>{Math.round(item.current.wind_speed_10m)} km/h</strong></div>
+                          <div className="weather-comparison-metric"><span>Rain probability today</span><strong>{item.daily.precipitation_probability_max?.[0] ?? "—"}%</strong></div>
+                        </div>
+                      </article>
+                    );
+                  })}
+                </div>
+              )}
+            </section>
 
           </>
 
